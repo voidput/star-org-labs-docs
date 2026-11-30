@@ -1315,12 +1315,12 @@ members whose Fleet Availability says they are free this hour.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>/qrf call [message] [skip_form]</code></td>
-<td>Call a rally. Without a message, a short form asks what is happening and where (your in-game name is filled in from your linked RSI account); every field is optional. Officers by default; your server can grant it to a rank.</td>
+<td><code>/qrf call [message] [skip_form] [place] [coords]</code></td>
+<td>Call a rally. With a message, a <code>place</code> (pick one from the list) or <code>coords</code> (your <code>/showlocation</code> line) it sends at once; otherwise a short form asks what is happening and where (your in-game name is filled in from your linked RSI account); every field is optional. Officers by default; your server can grant it to a rank.</td>
 </tr>
 <tr>
-<td><code>/qrf location &lt;text&gt;</code></td>
-<td>Type <code>/showlocation</code> in the game's chat, then paste the line it copied (<code>Coordinates: x:… y:… z:…</code>). The rally channel gets a clean location line.</td>
+<td><code>/qrf location [place] [coords]</code></td>
+<td>Say where the rally is: pick a <code>place</code> from the list, and/or type <code>/showlocation</code> in the game's chat and paste the line it copied (<code>Coordinates: x:… y:… z:…</code>) as <code>coords</code>. The rally channel gets a clean location line. The <strong>Location</strong> button on the rally post does the same.</td>
 </tr>
 <tr>
 <td><code>/qrf close</code></td>

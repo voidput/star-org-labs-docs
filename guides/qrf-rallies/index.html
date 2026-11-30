@@ -677,6 +677,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="The rally channel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#channels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Channels
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1079,6 +1096,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="The rally channel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#channels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Channels
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1146,8 +1180,9 @@
 <p>A <strong>QRF</strong> (quick reaction force) calls your org to a fight <strong>right now</strong>. One command, one web
 button or one Stream Deck key does all of this at once:</p>
 <ul>
-<li>opens a rally <strong>voice channel</strong> and, if your server wants one, a rally <strong>text channel</strong>
-  with a readable name such as <code>#qrf-amber-talon</code>;</li>
+<li>opens a rally <strong>voice channel</strong> and a rally <strong>text channel</strong> with a readable name such as
+  <code>#qrf-amber-talon</code> — or uses channels your admins picked, or none, as your server chose
+  (see <a href="#channels">Channels</a>);</li>
 <li>posts an announcement that pings your server's QRF roles;</li>
 <li>messages the members whose Fleet Availability says they are free this hour, and puts a
   notification in everyone else's inbox;</li>
@@ -1163,11 +1198,19 @@ Rallies</strong> permission to a rank, for example a "Wing Leader" rank, without
 event management. Your admins can also name Discord roles under <strong>Who can call a QRF</strong>: anyone
 holding one of those roles can call a rally and stand one down, in either access mode. They
 still need to see Events, and every limit below still applies to them.</p>
-<p><strong>In Discord:</strong> <code>/qrf call</code>. Without a message, a short form asks what is happening and where
-to find you. Your in-game name is filled in from your linked RSI account. Every field is
-optional, so you can send the form empty. <code>/qrf call message:Pirates at Yela</code> skips the form.</p>
+<p><strong>In Discord:</strong> <code>/qrf call</code>. Without options, a short form asks what is happening and where
+you are (<strong>Location — paste /showlocation or type a place</strong>). Your in-game name is filled in
+from your linked RSI account. Every field is optional, so you can send the form empty. Any of
+these options sends the rally at once, without the form:</p>
+<ul>
+<li><code>message:</code> what is happening, for example <code>/qrf call message:Pirates at Yela</code>;</li>
+<li><code>place:</code> where to meet: start typing and pick a place from the list (the same list as the
+  event wizard's location picker);</li>
+<li><code>coords:</code> paste the line <code>/showlocation</code> copied.</li>
+</ul>
 <p><strong>On the web:</strong> open <strong>Events</strong>. Under the page title, press <strong>Call QRF</strong>, add a short message
-if you want (it becomes the rally's title), and confirm.</p>
+if you want (it becomes the rally's title), pick the system and place and/or paste your
+<code>/showlocation</code> line, and confirm.</p>
 <p><strong>On a Stream Deck:</strong> the Star Org plugin's QRF keys call, answer and stand down a rally. See
 the plugin's own instructions for connecting it to your account.</p>
 <p>Limits protect your members from spam:</p>
@@ -1208,11 +1251,12 @@ back. On the web and the Stream Deck you can also answer <strong>Running late</s
 </tbody>
 </table>
 <p>You can change your answer at any time. On the web, the rally card on the <strong>Events</strong> page shows
-the title, who called it and when, how many are responding, how many are in the voice channel,
-your own answer, and a link to the rally channel. The rally also appears in the events list
-with a red <strong>QRF</strong> badge.</p>
+the title, who called it and when, how many are responding, how many are in the voice channel
+(when the rally has one), where it is, your own answer, and a link to the rally channel. The
+rally also appears in the events list with a red <strong>QRF</strong> badge.</p>
 <p>Only the rally's own voice channel counts as being "in voice". Sitting in the server's lobby
-or in another op's channel does not count as answering a rally.</p>
+or in another op's channel does not count as answering a rally. When your server's rallies have
+no voice channel, nothing about voice is tracked at all.</p>
 <p>Don't want rally DMs? Turn off <strong>Discord DM</strong> for <strong>Event qrf</strong> (under Events) in your notification preferences. You still see
 rallies in the server and on the web.</p>
 <h2 id="the-rally-channel">The rally channel<a class="headerlink" href="#the-rally-channel" title="Permanent link">&para;</a></h2>
@@ -1221,7 +1265,7 @@ it and their in-game name, what is happening, the location (in words, with a map
 Sharing your location), who was pinged, who is coming, late or in voice, a <strong>Join voice</strong> link
 to the rally voice channel and, when the rally has one, a link to its intel session. The announcement shows the same two links. The post
 updates itself as people answer. Nobody is pinged by it.</p>
-<p>The details post has four buttons:</p>
+<p>The details post has five buttons:</p>
 <table>
 <thead>
 <tr>
@@ -1239,8 +1283,12 @@ updates itself as people answer. Nobody is pinged by it.</p>
 <td>A form to look a pilot up (handle, ship, note). Works like <code>/lookup</code>, below.</td>
 </tr>
 <tr>
+<td><strong>Location</strong></td>
+<td>Anyone who can answer the rally: paste your <code>/showlocation</code> line or type a place (see Sharing your location).</td>
+</tr>
+<tr>
 <td><strong>Edit</strong></td>
-<td>For the caller, or anyone who may call a QRF: set the location (paste <code>/showlocation</code> output, or say where to meet) and what is happening. The rally's title can't be changed.</td>
+<td>For the caller, or anyone who may call a QRF: set the location and what is happening. The rally's title can't be changed.</td>
 </tr>
 <tr>
 <td><strong>Close</strong></td>
@@ -1248,12 +1296,44 @@ updates itself as people answer. Nobody is pinged by it.</p>
 </tr>
 </tbody>
 </table>
+<p>While no location is set, the post says <strong>No location yet — press Location or use /qrf
+location</strong>.</p>
 <p>After an edit, if the rally has no intel session yet, Threat Intel is on and you may open
 intel sessions (officers, or ranks with Threat Intel management), the reply offers an <strong>Open
 intel session</strong> button.</p>
-<p>Talk in the channel as usual. It is deleted when the rally closes, or moved to an archive
-category if your admins chose that. The details stay on the event and its report either way.</p>
-<p>The rally channel is only made inside a category, and it has that category's permissions. If
+<p>Talk in the channel as usual. A channel made for the rally is deleted when the rally closes,
+or moved to an archive category if your admins chose that. A channel your admins picked for
+rallies is never changed, archived or deleted: the rally's posts just say it closed. The
+details stay on the event and its report either way.</p>
+<h3 id="channels">Channels<a class="headerlink" href="#channels" title="Permanent link">&para;</a></h3>
+<p>Your admins choose, separately for voice and for text, what a rally gets:</p>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Voice</th>
+<th>Text</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Make one per rally</strong> (default)</td>
+<td>A voice channel made for the rally and deleted when it ends. Who is in it is tracked.</td>
+<td>A text channel made for the rally, deleted or archived when it ends.</td>
+</tr>
+<tr>
+<td><strong>Use one I pick</strong></td>
+<td>Rallies use that voice channel. Whoever is in it during a rally counts as "in voice", including people already there, but being there is not an answer: only <strong>On my way</strong> stops the no-answer timer. The bot never changes or deletes it.</td>
+<td>The details post, buttons, location and intel feed go to that channel, so everyone who can see it sees them. The bot never changes, archives or deletes it.</td>
+</tr>
+<tr>
+<td><strong>None</strong></td>
+<td>No voice channel and nothing about voice is tracked: gather wherever you like.</td>
+<td>The details post goes in the announcement channel.</td>
+</tr>
+</tbody>
+</table>
+<p>A text channel made for a rally is only made inside a category, and it has that category's permissions. If
 your server has no QRF category and no temporary voice category set, no rally channel is made
 (it would be visible to everyone in the server) and the details post goes in the announcement
 instead.</p>
@@ -1275,7 +1355,8 @@ bot, whatever the category allows. A private channel moved to the archive stays 
   the AAR channel; it is on the web for those who can see the rally.</li>
 <li>The announcement shows only who called it and the voice link, never the details, the
   location or the intel session.</li>
-<li>A private rally needs its rally text channel, so the text channel setting must stay on.
+<li>A private rally needs a text channel made for it (text: make one per rally), and a voice
+  channel made for it or none: the bot cannot make a channel your admins picked private.
   If Discord will not let the bot create a private channel (it needs <strong>Manage Roles</strong> in the
   rally category), no channel is made in its place: a refused voice channel stops the call,
   and with no rally text channel the details post, Lookup, Edit and the intel feed are not
@@ -1287,10 +1368,15 @@ bot, whatever the category allows. A private channel moved to the archive stays 
 <ol>
 <li>In Star Citizen, type <code>/showlocation</code> in the chat. The game copies a line like
    <code>Coordinates: x:123456 y:-7890 z:12</code> to your clipboard.</li>
-<li>In Discord, press <strong>Edit</strong> on the details post and paste the line into Location, or run
-   <code>/qrf location</code> and paste it.</li>
+<li>In Discord, press <strong>Location</strong> on the details post and paste the line, or run
+   <code>/qrf location coords:</code> and paste it. On the web, press <strong>Set location</strong> on the rally card
+   and paste it into <strong>Paste /showlocation</strong>.</li>
 </ol>
-<p>You can also paste the line into <strong>Where / who to contact</strong> when you call the rally.</p>
+<p>To say where to meet instead (or as well), pick a place: <code>/qrf location place:</code> and start
+typing, the <strong>Location</strong> button (type the place's name), or the system and place pickers on
+the web. A place also tells Star Org which system you are in. You can give both at once, and
+both when you call the rally (<code>/qrf call place: coords:</code>, the call form's Location field, or
+the web's Call QRF form).</p>
 <p>Star Org works out where that is and says it in words, for example "Near Crusader OM-1,
 1,240 km out (Stanton)". The <strong>Location</strong> field on the details post shows, in order:</p>
 <ol>
@@ -1334,8 +1420,11 @@ list. Press <strong>Lookup</strong> on the details post, or in the rally channel
   the ship, the note and the pilot's orgs. Pilots added to the fight list on the web are posted
   there too (a pasted list is one message). Each org is a link to its RSI page, with the org's Discord invite when Star Org
   knows one, labelled "from the org's RSI page" with how long ago it was read. (An invite is
-  known once an officer has opened that org's page in Threat Intel. An old one may no longer
-  work.) Your own lookup result shows the same org links and invites.</li>
+  publishes one on its RSI page. A rally lookup reads the pages of the pilot's main org and up
+  to two more that Star Org has not read in the last day, using at most half of your server's
+  hourly lookup limit (the other half is always kept for looking pilots up). If they do not load within a few seconds the card goes out anyway and says
+  "Discord: not found yet". An old invite may no longer work.) Your own lookup result shows the
+  same org links and invites, and so does the org card in the web fight list.</li>
 <li>The threat verdict stays private to you, as with any lookup.</li>
 </ul>
 <p>Outside a rally channel <code>/lookup</code> works as before, and says that ship and note were not saved.
@@ -1346,16 +1435,18 @@ Lookups count toward your server's normal hourly intel limit.</p>
 <li>the <strong>Close</strong> button on the details post, <code>/qrf close</code>, <strong>Stand down</strong> on the web card or the
   Stream Deck key: the member who called it, anyone with the QRF Rallies permission, or anyone
   holding one of the server's <strong>Who can call a QRF</strong> roles;</li>
-<li>automatically, when nobody but the caller answered or joined voice in time (20 minutes
-  unless your admins change it). The rally is cancelled, with no report;</li>
-<li>automatically, 10 minutes after the voice channel empties, once someone had come. If
-  someone answered <strong>On my way</strong> but nobody ever joined voice, the 10 minutes count from that
-  first answer;</li>
+<li>automatically, when <strong>nobody at all</strong> answered <strong>On my way</strong> in time (20 minutes unless your
+  admins change it; your own answer as the caller counts, and admins can set 0 for never). The
+  rally is cancelled, with no report;</li>
 <li>automatically, at the time limit (3 hours unless your admins change it);</li>
 <li>when an officer ends or cancels the rally's event with its own buttons.</li>
 </ul>
-<p>When people came, the event ends and the after-action report posts as for any op. The
-announcement and the details post then say why the rally closed, and their buttons go away.</p>
+<p>A rally is never closed because its voice channel is empty: people may be in another channel,
+or nobody may join voice at all.</p>
+<p>When anyone answered, the event ends and the after-action report posts as for any op. When
+nobody did, the event is cancelled. The announcement and the details post then say exactly
+why, for example "Rally stood down automatically: nobody answered within 20 minutes." or
+"Rally stood down automatically: it reached its 3-hour limit.", and their buttons go away.</p>
 <h2 id="setting-it-up-admins">Setting it up (admins)<a class="headerlink" href="#setting-it-up-admins" title="Permanent link">&para;</a></h2>
 <p>Open <strong>Server Settings → Events &amp; Ops → QRF rallies</strong>. The card appears once Star Org Labs has
 switched QRF on for your server. It saves on its own, with its own <strong>Save QRF settings</strong>
@@ -1397,17 +1488,22 @@ button.</p>
 <tr>
 <td>Private rally channels</td>
 <td>off</td>
-<td>Only the ping roles, the caller and the bot can see the rally channels. Needs at least one role to ping.</td>
+<td>Only the ping roles, the caller and the bot can see the rally channels. Needs at least one role to ping, a text channel made per rally, and a voice channel made per rally or none.</td>
 </tr>
 <tr>
-<td>Open a text channel for each rally</td>
-<td>on</td>
-<td>The rally text channel. It takes the category's permissions (unless private), and is made only when a category is set here or as the temporary voice category.</td>
+<td>Voice channel</td>
+<td>make one per rally</td>
+<td>Make one per rally, use one you pick, or none (see <a href="#channels">Channels</a>). The card says what is tracked for each.</td>
+</tr>
+<tr>
+<td>Text channel</td>
+<td>make one per rally</td>
+<td>Make one per rally (only inside a category, taking its permissions unless private), use one you pick, or none (details go to the announcement channel).</td>
 </tr>
 <tr>
 <td>When the rally closes</td>
 <td>delete</td>
-<td>Delete the text channel, or move it to an archive category.</td>
+<td>Delete a made text channel, or move it to an archive category.</td>
 </tr>
 <tr>
 <td>Archive category</td>
@@ -1425,9 +1521,9 @@ button.</p>
 <td>1 to 20.</td>
 </tr>
 <tr>
-<td>Cancel when nobody answers (min)</td>
+<td>Stand down when nobody answers (min)</td>
 <td>20</td>
-<td>5 to 120.</td>
+<td>0 (never), or 5 to 120. Your own answer as the caller counts.</td>
 </tr>
 <tr>
 <td>End after (min)</td>
