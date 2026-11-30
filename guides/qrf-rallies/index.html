@@ -1217,9 +1217,9 @@ or in another op's channel does not count as answering a rally.</p>
 rallies in the server and on the web.</p>
 <h2 id="the-rally-channel">The rally channel<a class="headerlink" href="#the-rally-channel" title="Permanent link">&para;</a></h2>
 <p>When your server uses one, the rally text channel holds a pinned <strong>details post</strong>: who called
-it and their in-game name, what is happening, where to go, the location, who was pinged, who is
-coming, late or in voice, a <strong>Join voice</strong> link to the rally voice channel and, when the rally
-has one, a link to its intel session. The announcement shows the same two links. The post
+it and their in-game name, what is happening, the location (in words, with a map, see
+Sharing your location), who was pinged, who is coming, late or in voice, a <strong>Join voice</strong> link
+to the rally voice channel and, when the rally has one, a link to its intel session. The announcement shows the same two links. The post
 updates itself as people answer. Nobody is pinged by it.</p>
 <p>The details post has four buttons:</p>
 <table>
@@ -1290,12 +1290,37 @@ bot, whatever the category allows. A private channel moved to the archive stays 
 <li>In Discord, press <strong>Edit</strong> on the details post and paste the line into Location, or run
    <code>/qrf location</code> and paste it.</li>
 </ol>
-<p>The rally channel gets a clean location line, and the details post shows it. The coordinates
-are metres from the centre of the star system; the game's line names no planet or moon, and
-Star Org does not guess one.</p>
+<p>You can also paste the line into <strong>Where / who to contact</strong> when you call the rally.</p>
+<p>Star Org works out where that is and says it in words, for example "Near Crusader OM-1,
+1,240 km out (Stanton)". The <strong>Location</strong> field on the details post shows, in order:</p>
+<ol>
+<li>That line.</li>
+<li>Where to meet, if someone typed it.</li>
+<li>The coordinates in a code span, to copy.</li>
+</ol>
+<p>The rally channel also gets a clean location line. Under the details post's location, a
+<strong>map</strong> shows the system from above and a close-up round the nearest planet or moon. On a
+public rally, the announcement shows the same Location field without the map.</p>
+<p>The words are only as sure as the data:</p>
+<ul>
+<li><strong>Riding stations.</strong> A station that turns with a planet is only ever a "may be". The game
+  data does not say how far the planet has turned.</li>
+<li><strong>Orbital markers.</strong> OM-1 to OM-6 distances are a close fit to players' measurements in
+  Stanton. Pyro and Nyx are not checked yet.</li>
+<li><strong>The system.</strong> The game's line does not name the system, so Star Org works it out. When
+  the point could be in more than one system, the line says "(system unsure)". The reply to
+  your Edit or <code>/qrf location</code> then offers a <strong>Which system is this in?</strong> menu, with Star
+  Org's best guess already picked. Choose the right system and the post and the map update.</li>
+</ul>
+<p>On the web, the rally card shows the same line and the map, with a <strong>Copy coordinates</strong>
+button. Admins can turn the map off with <strong>Draw the rally location as a map</strong> in the QRF
+settings.</p>
+<p>If your server's location data has not been imported yet, the coordinates show as raw
+kilometres from the star, as before, and there is no map.</p>
 <p>If you mention the bot in the rally channel and paste the line in the same message, the bot
 picks it up too. <code>/qrf location</code> is the reliable way. You can post one location every 30
-seconds.</p>
+seconds. On a private rally, the location line and the map go only to the private rally
+channel.</p>
 <h2 id="looking-up-a-pilot-during-a-rally">Looking up a pilot during a rally<a class="headerlink" href="#looking-up-a-pilot-during-a-rally" title="Permanent link">&para;</a></h2>
 <p>If your server uses Threat Intel and the rally has an intel session (your admins turned on
 <strong>Open a linked intel combat session</strong>, or someone opened one from Edit), the rally has a fight
