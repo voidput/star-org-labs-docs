@@ -743,6 +743,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/advanced-permissions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced Permissions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1684,11 +1712,11 @@ command does what the matching panel button does, and every answer is private to
 </tr>
 <tr>
 <td><code>/refresh_event_embed &lt;id&gt;</code></td>
-<td>Repost the event to the top of the channel.</td>
+<td>Repost the event to the top of the channel. Needs event-management access.</td>
 </tr>
 <tr>
 <td><code>/create_vcs &lt;id&gt;</code></td>
-<td>Create temp voice channels for the event's teams that don't have one yet.</td>
+<td>Create temp voice channels for the event's teams that don't have one yet. Officers, the event's organizer, or a rank with event-management access.</td>
 </tr>
 <tr>
 <td><code>/create_template &lt;name&gt; [description]</code></td>
@@ -1700,6 +1728,7 @@ command does what the matching panel button does, and every answer is private to
 </tr>
 </tbody>
 </table>
+<p>The buttons on an event follow the same rules as the website: <strong>Create VCs</strong>, <strong>Split</strong> and <strong>Regather</strong> and the after-action <strong>Override attendance</strong> work for officers, the event's organizer, and any rank your admins gave <em>Events Management</em>. The roulette poll's <strong>Confirm</strong>, <strong>Skip</strong> and <strong>End voting</strong> buttons and the template builder's <strong>Add Group</strong> / <strong>Add Ship</strong> need <em>Events Management</em> (the template's creator can always build it). If a module is switched off for your server, the bot says so instead of blaming your rank.</p>
 </div>
 <div class="tabbed-block">
 <table>

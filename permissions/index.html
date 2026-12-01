@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://wiki.starorg.tools/permissions/">
       
       
-        <link rel="prev" href="../guides/rsi-plus/">
+        <link rel="prev" href="../guides/advanced-permissions/">
       
       
         <link rel="next" href="../commands/">
@@ -743,6 +743,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/advanced-permissions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced Permissions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -901,6 +929,17 @@
     <span class="md-ellipsis">
       
         Turning it on
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reading-the-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading the matrix
       
     </span>
   </a>
@@ -1067,6 +1106,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#reading-the-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading the matrix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#good-to-know" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1143,11 +1193,12 @@
 <p>Officer and Admin are mapped from your Discord roles in <strong>Server Settings → Access &amp; Roles</strong>. Members with Discord's <em>Manage Server</em> or <em>Administrator</em> permission count automatically.</p>
 <p>If you remove the bot and add it back later, nobody keeps Officer or Admin from before. The server owner has Admin straight away. Everyone else gets their tier back from the Discord roles they hold now, usually within a few seconds of the bot rejoining. Ranks and personal settings are kept.</p>
 <h2 id="advanced-mode-permissions-per-rank">Advanced mode: permissions per rank<a class="headerlink" href="#advanced-mode-permissions-per-rank" title="Permanent link">&para;</a></h2>
-<p>Bigger orgs often want more nuance than three tiers — a Logistics rank that can view the treasury, or a probationary rank that can't open loot sessions yet. That's <strong>Advanced</strong> mode:</p>
+<p>Bigger orgs often want more nuance than three tiers — a Logistics rank that can view the treasury, or a probationary rank that can't open loot sessions yet. That's <strong>Advanced</strong> mode. The full walkthrough, with recipes and troubleshooting, is the <a href="../guides/advanced-permissions/">Advanced Permissions guide</a>.</p>
 <ul>
 <li>Every <strong>rank</strong> in your org chart gets its own set of feature toggles, managed in a matrix on <strong>Server Settings → Access &amp; Roles → Rank permissions</strong>.</li>
 <li>Members with <strong>no rank</strong> have their own pinned row in the matrix, so nobody falls through the cracks.</li>
-<li>Grants work both ways: you can <strong>open staff surfaces</strong> (like the treasury view) to a trusted rank, or <strong>restrict member surfaces</strong> (like events) from one.</li>
+<li>Grants work both ways: you can <strong>open staff surfaces</strong> (like the treasury view) to a trusted rank, or <strong>restrict member surfaces</strong> (like the loot hub) from one. Opening a staff surface opens it to <strong>view</strong>: replying to tickets, treasury deposits and withdrawals, and changes to the org chart and roster stay with officers, and those buttons are hidden for everyone else.</li>
+<li>The <strong>Public Website CMS</strong> is never in the matrix: it stays admin-only.</li>
 <li><strong>Management</strong> can be delegated too: the <em>Events Management</em> and <em>Loot Management</em> toggles let a rank run recurring schedules, roulette, and loot sessions without making them full officers, <em>Voice Hub Management</em> opens the Voice Hubs page to a rank, and <em>Industry Management</em> lets a rank approve work orders and payouts and run the org stockpile, reorder thresholds and crafting assignments as those Industry features roll out. <em>Comms Management</em> lets a rank run Star Comms ops (assignments, open/close, ACARS, presets, rules), and <em>Threat Intel Management</em> lets a rank add and edit threat verdicts and dossiers. <em>QRF Rallies</em> lets a rank call a <a href="../guides/qrf-rallies/">QRF rally</a> and stand any rally down, once QRF is switched on for your server.</li>
 </ul>
 <div class="admonition tip">
@@ -1155,11 +1206,26 @@
 <p>Officers and admins always keep their tier's access, whatever the matrix says. Rank toggles only affect regular members — and switching back to Basic instantly restores the classic ladder, keeping your grants saved for later.</p>
 </div>
 <h3 id="turning-it-on">Turning it on<a class="headerlink" href="#turning-it-on" title="Permanent link">&para;</a></h3>
-<p>Advanced mode is rolling out gradually. When it's enabled for your server, the switch lives in <strong>Server Settings → Access &amp; Roles</strong>; flipping it seeds every rank with normal member access, so nothing changes until you start customizing. If the switch tells you it isn't enabled yet, reach out on the <a href="https://discord.gg/BtJST8Hj7E">support Discord</a>.</p>
+<p>Advanced mode is rolling out gradually. When it's enabled for your server, the switch lives in <strong>Server Settings → Access &amp; Roles</strong>; the first time you flip it, every rank is seeded with normal member access, so nothing changes until you start customizing. If your server used Advanced before, the switch dialog lists each rank whose saved permissions differ from normal member access, and switching brings them back exactly as they were. Tick <strong>Reset all ranks to member access</strong> in that dialog to start from normal member access instead. If the switch tells you it isn't enabled yet, reach out on the <a href="https://discord.gg/BtJST8Hj7E">support Discord</a>.</p>
+<p>While your server is still on Basic, the matrix is already editable: what you save there is <strong>staged</strong> and changes nobody's access until you switch to Advanced.</p>
+<h3 id="reading-the-matrix">Reading the matrix<a class="headerlink" href="#reading-the-matrix" title="Permanent link">&para;</a></h3>
+<p>The matrix shows what a tick really does, not just what is stored:</p>
+<ul>
+<li>A box that is <strong>ticked and greyed out</strong> is given anyway: by a management toggle in the same row (Events Management includes Events), or to every member because attendance summaries are open to everyone.</li>
+<li>A box you <strong>cannot change</strong> in a rank limited to some games belongs to a game that rank does not play, so it gives nothing there.</li>
+<li>A <strong>faded column</strong> is a module that is switched off for your server, or belongs to a game it doesn't play. A list above the matrix links to the setting that turns it on.</li>
+<li>Hover a column name for what it controls. <em>Org Chart</em> shows the chart and <em>Org Chart Management</em> lets a rank edit it; <em>Tickets &amp; Support</em> opens the board and <em>Tickets Management</em> lets a rank handle tickets; <em>Personnel Roster</em> and <em>Org Treasury</em> are view only, their actions stay with officers. Unticking <em>Events</em> hides the Events pages and, in Advanced mode, stops the rank signing up for events or using <code>/events</code>, <code>/join_event</code> and <code>/bring_ship</code> (signups they already have stay).</li>
+<li>Giving the <strong>Unranked members</strong> row a staff permission asks you to confirm first, and a new member module is never granted to your ranks without asking (a notice offers <strong>Grant to all ranks</strong> or <strong>Not now</strong>). Server admins can see who changed permissions under <strong>Access history</strong>.</li>
+<li>Under a rank's name, a line such as "2 of 9 holders are officers or admins" says how many of its members keep staff access whatever the row says.</li>
+<li><strong>Preview as rank</strong>, under the matrix, lists what a plain member of any rank (or with no rank) can use, as saved.</li>
+</ul>
+<p>When you save, a review lists every changed row with what it gains and loses and how many members hold it, and warns when a row loses every member module or is set to <em>No games</em>. If another admin saved the matrix while you were editing, you are told, the matrix reloads with their changes, and your own edits stay in place for you to check and save again.</p>
+<p>The server applies a save straight away. A member's open portal tab catches up when they reload, when they come back to it after a few minutes away, or when they press <strong>Check again</strong> on a "Not available for your rank" page. See <a href="../guides/advanced-permissions/#how-fast-changes-reach-members">How fast changes reach members</a>.</p>
 <h3 id="good-to-know">Good to know<a class="headerlink" href="#good-to-know" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Ranks themselves are created and ordered in <strong>Org Chart</strong> — the Permissions matrix only decides what each rank can use.</li>
-<li>Deleting a rank discards its toggles; its members follow the "Unranked members" row until they're re-ranked.</li>
+<li>Ranks themselves are created and ordered in <strong>Org Chart</strong> — the Rank permissions matrix only decides what each rank can use.</li>
+<li>Anything that moves a member's rank changes what they can use: an officer setting their rank, a promotion approval, an approved application, a rank delete, or Discord role sync.</li>
+<li>Deleting a rank discards its toggles; its members follow the "Unranked members" row until they're re-ranked. Creating or deleting a rank, and approving a promotion, are recorded in your server's audit log.</li>
 <li>In Discord, a member whose rank lacks a module can still <em>see</em> its slash commands — running one just answers privately that their rank doesn't have access.</li>
 </ul>
 <h2 id="keeping-discord-roles-and-ranks-in-step">Keeping Discord roles and ranks in step<a class="headerlink" href="#keeping-discord-roles-and-ranks-in-step" title="Permanent link">&para;</a></h2>
@@ -1218,7 +1284,7 @@ mapped roles. Leave it off unless you're sure every rank has a role mapped.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../guides/rsi-plus/" class="md-footer__link md-footer__link--prev" aria-label="Previous: RSI+ Browser Extension">
+          <a href="../guides/advanced-permissions/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Advanced Permissions">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1228,7 +1294,7 @@ mapped roles. Leave it off unless you're sure every rank has a role mapped.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                RSI+ Browser Extension
+                Advanced Permissions
               </div>
             </div>
           </a>

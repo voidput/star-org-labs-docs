@@ -1,0 +1,1804 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Star Citizen org management — from Discord to a full web command center. Events, fleet, loot, mining, recruitment, and org ops in one place.">
+      
+      
+        <meta name="author" content="Star Org Labs">
+      
+      
+        <link rel="canonical" href="https://wiki.starorg.tools/guides/advanced-permissions/">
+      
+      
+        <link rel="prev" href="../rsi-plus/">
+      
+      
+        <link rel="next" href="../../permissions/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Advanced Permissions - Star Org Labs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#advanced-permissions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Star Org Labs" class="md-header__button md-logo" aria-label="Star Org Labs" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Star Org Labs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Advanced Permissions
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../events/" class="md-tabs__link">
+          
+  
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../permissions/" class="md-tabs__link">
+          
+  
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Star Org Labs" class="md-nav__button md-logo" aria-label="Star Org Labs" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    Star Org Labs
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events & Ops
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../templates-and-recurring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Templates & Recurring Ops
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../loot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loot Hub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fleet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fleet & Hangar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../voice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Voice Channels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../qrf-rallies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    QRF Rallies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../comms-ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comms Ops Panel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ship-nets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ship Nets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../org-command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Org Command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../industrial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Industrial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rsi-plus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RSI+ Browser Extension
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced Permissions
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced Permissions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-switch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you switch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-switch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The switch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading-the-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading the matrix
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reading the matrix">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-some-columns-dont-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What some columns don't do
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#saving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saving
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#new-member-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New member modules
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recipes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recipes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Recipes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-probation-rank" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A probation rank
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-logistics-rank-that-can-see-the-treasury" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A logistics rank that can see the treasury
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#delegated-event-managers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delegated event managers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#support-staff-and-chart-keepers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Support staff and chart keepers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-else-changes-a-members-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What else changes a member's access
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-fast-changes-reach-members" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How fast changes reach members
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checking-it-as-a-member" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking it as a member
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#switching-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switching back
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../permissions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roles & Permissions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Discord Commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-switch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you switch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-switch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The switch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading-the-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading the matrix
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reading the matrix">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-some-columns-dont-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What some columns don't do
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#saving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saving
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#new-member-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New member modules
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recipes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recipes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Recipes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-probation-rank" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A probation rank
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-logistics-rank-that-can-see-the-treasury" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A logistics rank that can see the treasury
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#delegated-event-managers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delegated event managers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#support-staff-and-chart-keepers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Support staff and chart keepers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-else-changes-a-members-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What else changes a member's access
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-fast-changes-reach-members" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How fast changes reach members
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checking-it-as-a-member" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking it as a member
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#switching-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switching back
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="advanced-permissions">Advanced Permissions<a class="headerlink" href="#advanced-permissions" title="Permanent link">&para;</a></h1>
+<p>Advanced permissions let you decide, rank by rank, which parts of StarOrg Tools your
+members can use. This guide walks through switching it on, reading the permissions matrix,
+a few common setups, and what to do when a member says something is missing.</p>
+<p>For the short version of how tiers and ranks work, see
+<a href="../../permissions/">Roles &amp; Permissions</a>.</p>
+<hr />
+<h2 id="before-you-switch">Before you switch<a class="headerlink" href="#before-you-switch" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Only a server admin can switch modes and save the matrix.</strong> Officers can open the
+  matrix and read it, but not change it.</li>
+<li><strong>Your ranks come from the Org Chart.</strong> Create and order them there first. The matrix
+  only decides what each rank can use; it doesn't create ranks.</li>
+<li><strong>Officers and admins are not affected by the matrix.</strong> They always keep their tier's
+  access, whatever their rank's row says. The matrix only changes what regular members can
+  use. You can't lock yourself or your officers out.</li>
+<li><strong>You can prepare first.</strong> While your server is still on Basic, the matrix is already
+  editable. What you save there is <strong>staged</strong>: it changes nobody's access until you switch.</li>
+<li>Advanced mode is rolling out gradually. If the switch says it isn't enabled for your
+  server yet, ask on the <a href="https://discord.gg/BtJST8Hj7E">support Discord</a>.</li>
+</ul>
+<h2 id="the-switch">The switch<a class="headerlink" href="#the-switch" title="Permanent link">&para;</a></h2>
+<p>Go to <strong>Server Settings → Access &amp; Roles</strong>. The <strong>Access Mode</strong> switch is in the
+<strong>Access &amp; Roles</strong> card, and the matrix is in the <strong>Rank permissions</strong> card below it.</p>
+<p><strong>The first time</strong> you switch to Advanced, every rank (and the row for members with no
+rank) is filled in with normal member access. Nobody gains or loses anything until you
+start changing ticks.</p>
+<p><strong>If your server used Advanced before,</strong> your saved ticks were kept when you switched back.
+Before you confirm, the switch dialog lists each rank whose saved permissions differ from
+normal member access, so you can see exactly what will come back. You have two choices:</p>
+<ul>
+<li><strong>Switch</strong> and get your old setup back exactly as it was.</li>
+<li>Tick <strong>Reset all ranks to member access</strong> to start again from normal member access. This
+  also removes any game limits set on ranks.</li>
+</ul>
+<p><strong>Game limits on ranks</strong> only apply in Advanced. If you set one while still on Basic, the
+switch dialog lists the ranks it affects and what their members will lose, even on a first
+switch, and offers the same reset.</p>
+<h2 id="reading-the-matrix">Reading the matrix<a class="headerlink" href="#reading-the-matrix" title="Permanent link">&para;</a></h2>
+<p>Each row is a rank, highest first. Each column is a part of the portal. A tick means
+regular members of that rank can use it.</p>
+<ul>
+<li><strong>Unranked members</strong> is pinned at the top. It applies to everyone in your org who has no
+  rank. Don't forget it: new members usually start there.</li>
+<li><strong>The Games column</strong> limits a rank to some of the games your server plays. <em>All games</em>
+  means no limit. A rank set to a list only gets the game-specific parts of those games
+  (shared parts like Events are unaffected). <em>No games</em> means members of that rank get
+  none of the game-specific parts at all, so the save review warns you about it.</li>
+<li><strong>Ticked and greyed out</strong> means the rank gets it anyway: either another tick in the same
+  row includes it (<em>Events Management</em> includes <em>Events</em>), or every member gets it because
+  your attendance summaries are open to everyone.</li>
+<li><strong>A box you can't change</strong> in a rank limited to some games belongs to a game that rank
+  doesn't play, so ticking it would do nothing.</li>
+<li><strong>A faded column</strong> is switched off for your whole server, or belongs to a game your
+  server doesn't play. A list above the matrix says why and links to the setting. You can
+  still tick it, ready for when it's switched on.</li>
+<li><strong>Hover a column name</strong> to see what it really controls. Some columns only show or hide a
+  page. Some open a page to view while the actions on it stay with officers. These are
+  covered below.</li>
+<li><strong>Officers ignore the row.</strong> Under each rank, a line such as "2 of 9 holders are officers
+  or admins" tells you how many of its members keep staff access whatever you tick.</li>
+<li><strong>Preview as rank</strong> (under the matrix) lists everything a regular member of any rank, or
+  with no rank, can actually use, as saved.</li>
+<li><strong>A shield mark</strong> on a staff column in the <strong>Unranked members</strong> row means a tick there
+  hands that staff permission to every member without a rank. Saving one asks you to
+  confirm, and says how many members that is.</li>
+<li><strong>Not every module has a column.</strong> Org Fleet Dashboard, Voice Tools and WoW Tools only
+  show or hide a page, so the matrix leaves them out. Whatever your ranks already had for
+  them stays as it was.</li>
+</ul>
+<h3 id="what-some-columns-dont-do">What some columns don't do<a class="headerlink" href="#what-some-columns-dont-do" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>What a tick does</th>
+<th>What it doesn't do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Events</td>
+<td>Shows the Events pages, polls, availability and QRF rallies, and lets members sign up for events and use <code>/events</code>, <code>/join_event</code> and <code>/bring_ship</code></td>
+<td>Remove anyone's existing signups (they keep them and can still withdraw), or stop members of an allied server signing up to an event you share with them</td>
+</tr>
+<tr>
+<td>Alliances</td>
+<td>Shows the Alliances page</td>
+<td>Show your org's KOS list (that is <strong>KOS List</strong>), or change who sees alliance bloc views, which follow your alliance seats</td>
+</tr>
+<tr>
+<td>KOS List</td>
+<td>Shows your org's KOS list and the entries allies share with you; with <strong>KOS List Management</strong>, adding, editing and sharing entries</td>
+<td>Open the rest of Threat Intel (dossiers, lookup, sessions): that needs <strong>Threat Intel</strong></td>
+</tr>
+<tr>
+<td>Tickets &amp; Support</td>
+<td>Lets the rank open and read the ticket board</td>
+<td>Let them handle tickets: that needs <strong>Tickets Management</strong>, or the category's manager role</td>
+</tr>
+<tr>
+<td>Org Treasury, Personnel Roster</td>
+<td>Lets the rank open the page, view only</td>
+<td>Let them deposit, withdraw or change the roster: those stay with officers</td>
+</tr>
+<tr>
+<td>Org Chart</td>
+<td>Shows the chart</td>
+<td>Let them change it: that needs <strong>Org Chart Management</strong></td>
+</tr>
+<tr>
+<td>Public Website CMS</td>
+<td>Not in the matrix</td>
+<td>It is always admin-only</td>
+</tr>
+</tbody>
+</table>
+<h3 id="saving">Saving<a class="headerlink" href="#saving" title="Permanent link">&para;</a></h3>
+<p>When you save, a review lists every changed row: what it gains, what it loses and how many
+members hold it. It warns you when a row loses every member feature or is set to
+<em>No games</em>. If you give the <strong>Unranked members</strong> row a staff permission (Treasury,
+Personnel, Tickets, Recruitment, any <em>Management</em> column, QRF Rallies or Event Feedback),
+you have to tick a box saying how many unranked members will get it before you can save.
+If another admin saved while you were editing, you're told, the matrix reloads with their
+changes, and your edits stay in place for you to check and save again.</p>
+<h3 id="new-member-modules">New member modules<a class="headerlink" href="#new-member-modules" title="Permanent link">&para;</a></h3>
+<p>When StarOrg Tools adds a module every member normally gets, your Advanced setup is not
+changed behind your back: no rank gets it until you say so. A notice above the matrix
+names the module, with two buttons:</p>
+<ul>
+<li><strong>Grant to all ranks</strong> ticks it on every rank and on <strong>Unranked members</strong>.</li>
+<li><strong>Not now</strong> grants nothing. You can still tick it for any rank later.</li>
+</ul>
+<p>The notice only appears for modules your server can actually use (switched on, and part of
+a game you play). Ship Nets is the first.</p>
+<hr />
+<h2 id="recipes">Recipes<a class="headerlink" href="#recipes" title="Permanent link">&para;</a></h2>
+<h3 id="a-probation-rank">A probation rank<a class="headerlink" href="#a-probation-rank" title="Permanent link">&para;</a></h3>
+<p>New recruits can take part in ops but can't touch loot or industry yet.</p>
+<ol>
+<li>In the <strong>Org Chart</strong>, create a <strong>Probation</strong> rank at the bottom of the ladder.</li>
+<li>In <strong>Rank permissions</strong>, untick <strong>Loot Hub</strong> and <strong>Industry</strong> on the Probation row. Leave
+   <strong>Events</strong> ticked.</li>
+<li>Check the <strong>Unranked members</strong> row too, if new members start without a rank.</li>
+<li>Save, and use <strong>Preview as rank</strong> on Probation to confirm.</li>
+</ol>
+<p>Keep <strong>Events</strong> ticked: in Advanced mode, a rank without it can't sign up for your events
+or use <code>/events</code>, <code>/join_event</code> and <code>/bring_ship</code>. The member is told which permission is
+missing. Signups they already had stay, and they can still change or withdraw them (also
+with <code>/bring_ship</code>). Members of an allied server joining an event you share are judged by
+nothing here: your permissions only cover your own members.</p>
+<h3 id="a-logistics-rank-that-can-see-the-treasury">A logistics rank that can see the treasury<a class="headerlink" href="#a-logistics-rank-that-can-see-the-treasury" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Create or pick a <strong>Logistics</strong> rank.</li>
+<li>Tick <strong>Org Treasury</strong>. Members of the rank can now open the treasury and read the
+   ledger. Deposits and withdrawals stay with officers.</li>
+<li>If your server has the newer Industry features, tick <strong>Industry Management</strong> too. That
+   lets the rank approve work orders and payouts and run the org stockpile.</li>
+</ol>
+<h3 id="delegated-event-managers">Delegated event managers<a class="headerlink" href="#delegated-event-managers" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Pick the rank that runs your ops, for example <strong>Squad Leader</strong>.</li>
+<li>Tick <strong>Events Management</strong>.</li>
+</ol>
+<p>Members of that rank can now create, edit, share and cancel events, repeat them, open
+one-off polls, run recurring schedules and mission roulette, build and edit your server's
+event templates, refresh an event's Discord post, and use the matching Discord buttons.
+Restoring a cancelled event and purging event history stay with admins.</p>
+<p>To let a rank call <strong>QRF rallies</strong> without giving it everything else, tick <strong>QRF Rallies</strong>
+instead (once QRF is switched on for your server). See <a href="../qrf-rallies/">QRF Rallies</a>.</p>
+<p>To let a rank read the <strong>feedback summary</strong> after an op without the rest, tick
+<strong>Event Feedback</strong>.</p>
+<h3 id="support-staff-and-chart-keepers">Support staff and chart keepers<a class="headerlink" href="#support-staff-and-chart-keepers" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Tickets Management</strong> lets a rank claim, assign, close, reopen, archive and reply to
+  tickets and approve or decline applications, on the web and in Discord. An approval that
+  gives a rank or a role with moderation powers still needs an officer, and so does waiving
+  an applicant's waiting time. Ticket categories and the ticket panel stay with admins and
+  officers. Members holding a category's <strong>manager role</strong> can also handle that category's
+  tickets on the web (in Advanced mode), as they always could in Discord.</li>
+<li><strong>Org Chart Management</strong> lets a rank edit units, billets and ranks. Linking a rank to a
+  Discord role stays with officers, and deleting a rank that has members or custom
+  permissions needs a server admin.</li>
+<li><strong>Industry Management</strong> also lets a rank edit other members' work orders, cancel other
+  members' market listings and run any industrial session as its foreman. Deleting a work
+  order for good stays with officers.</li>
+</ul>
+<hr />
+<h2 id="what-else-changes-a-members-access">What else changes a member's access<a class="headerlink" href="#what-else-changes-a-members-access" title="Permanent link">&para;</a></h2>
+<p>In Advanced mode a member's rank decides what they can use, so anything that moves their
+rank changes their access too:</p>
+<ul>
+<li><strong>An officer changes their rank</strong> on the Personnel Roster.</li>
+<li><strong>An officer approves a promotion request.</strong></li>
+<li><strong>An approved application</strong> places the new member on a rank.</li>
+<li><strong>A rank is deleted.</strong> Its members move to the <strong>Unranked members</strong> row until they're
+  given a new rank. In Advanced mode only a server admin can delete a rank that has members
+  or whose permissions differ from normal member access; officers can still delete an empty
+  rank with default permissions.</li>
+<li><strong>Discord role sync</strong> moves them to the rank mapped to a Discord role they gained or
+  lost (see <a href="../../permissions/#keeping-discord-roles-and-ranks-in-step">Keeping Discord roles and ranks in step</a>).</li>
+</ul>
+<p>Rank changes (including the ones Discord role sync makes), rank creation and deletion,
+promotion approvals, mode switches and matrix saves are all recorded. Server admins can read them under <strong>Server Settings → Access &amp;
+Roles → Access history</strong>: who changed what, and when, for the last 180 days.</p>
+<h2 id="how-fast-changes-reach-members">How fast changes reach members<a class="headerlink" href="#how-fast-changes-reach-members" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>On the server, straight away.</strong> The next thing a member does is checked against the
+  new permissions. If a save ever says some members may keep old access for up to
+  5 minutes, that's the longest it can take.</li>
+<li><strong>In a member's open portal tab, a little later.</strong> The sidebar and pages use a copy of
+  their permissions loaded when the page opened. It updates when they reload, when they
+  come back to the tab after a few minutes away, or when they press <strong>Check again</strong> on a
+  "Not available for your rank" page.</li>
+</ul>
+<h2 id="checking-it-as-a-member">Checking it as a member<a class="headerlink" href="#checking-it-as-a-member" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Use <strong>Preview as rank</strong> in the matrix to see what a rank's regular members get.</li>
+<li>Ask a member of that rank to reload the portal, then check their sidebar and open the
+   page you changed.</li>
+<li>Remember that an officer or admin testing with their own account will see everything:
+   test with a regular member.</li>
+</ol>
+<h2 id="switching-back">Switching back<a class="headerlink" href="#switching-back" title="Permanent link">&para;</a></h2>
+<p>Switch <strong>Access Mode</strong> back to <strong>Basic</strong> at any time. Everyone gets the classic three tiers
+again straight away. Your matrix is kept, ignored while you're on Basic, and offered back
+the next time you switch to Advanced.</p>
+<hr />
+<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>What the member sees</th>
+<th>What it means</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Not available for your rank</strong></td>
+<td>Their rank's row (or the Unranked row) doesn't tick this part of the portal</td>
+<td>Tick it on their rank, or move them to a rank that has it. Then have them press <strong>Check again</strong> or reload</td>
+</tr>
+<tr>
+<td><strong>… is switched off on this server</strong></td>
+<td>The feature is turned off for the whole server. No rank can fix that</td>
+<td>A server admin turns it on in Server Settings (admins get a link to the right card)</td>
+</tr>
+<tr>
+<td><strong>… is not part of the games this server plays</strong></td>
+<td>The feature belongs to a game your server hasn't enabled</td>
+<td>A server admin adds the game in <strong>Server Settings → General → Games</strong></td>
+</tr>
+<tr>
+<td>A Discord command answers "Your rank does not have access to … on this server"</td>
+<td>Same as the first row, in Discord</td>
+<td>Same fix. Members still see commands they can't run</td>
+</tr>
+<tr>
+<td>The member was just granted access but still can't see it</td>
+<td>Their tab still has the old copy</td>
+<td>Press <strong>Check again</strong>, or reload the portal</td>
+</tr>
+<tr>
+<td>A page opens but its buttons are missing</td>
+<td>The column opens the page to view; the actions stay with officers, or need a <em>Management</em> column</td>
+<td>Expected. See "What some columns don't do" above</td>
+</tr>
+<tr>
+<td>"Your rank does not include the Events permission … so you cannot sign up"</td>
+<td>Advanced mode, and their rank's row doesn't tick Events</td>
+<td>Tick <strong>Events</strong> on their rank</td>
+</tr>
+<tr>
+<td>The save asks you to confirm staff permissions for unranked members</td>
+<td>You ticked a staff column on the Unranked row</td>
+<td>Confirm only if every member without a rank should have it</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../rsi-plus/" class="md-footer__link md-footer__link--prev" aria-label="Previous: RSI+ Browser Extension">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                RSI+ Browser Extension
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../permissions/" class="md-footer__link md-footer__link--next" aria-label="Next: Roles &amp; Permissions">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Roles & Permissions
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Star Org Labs is a community tool and is not affiliated with Cloud Imperium Games. Star Citizen® is a trademark of Cloud Imperium Rights LLC.
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://discord.gg/BtJST8Hj7E" target="_blank" rel="noopener" title="Star Org Labs Discord" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M492.5 69.8c-.2-.3-.4-.6-.8-.7-38.1-17.5-78.4-30-119.7-37.1-.4-.1-.8 0-1.1.1s-.6.4-.8.8c-5.5 9.9-10.5 20.2-14.9 30.6-44.6-6.8-89.9-6.8-134.4 0-4.5-10.5-9.5-20.7-15.1-30.6-.2-.3-.5-.6-.8-.8s-.7-.2-1.1-.2C162.5 39 122.2 51.5 84.1 69c-.3.1-.6.4-.8.7C7.1 183.5-13.8 294.6-3.6 404.2c0 .3.1.5.2.8s.3.4.5.6c44.4 32.9 94 58 146.8 74.2.4.1.8.1 1.1 0s.7-.4.9-.7c11.3-15.4 21.4-31.8 30-48.8.1-.2.2-.5.2-.8s0-.5-.1-.8-.2-.5-.4-.6-.4-.3-.7-.4c-15.8-6.1-31.2-13.4-45.9-21.9-.3-.2-.5-.4-.7-.6s-.3-.6-.3-.9 0-.6.2-.9.3-.5.6-.7c3.1-2.3 6.2-4.7 9.1-7.1.3-.2.6-.4.9-.4s.7 0 1 .1c96.2 43.9 200.4 43.9 295.5 0 .3-.1.7-.2 1-.2s.7.2.9.4c2.9 2.4 6 4.9 9.1 7.2.2.2.4.4.6.7s.2.6.2.9-.1.6-.3.9-.4.5-.6.6c-14.7 8.6-30 15.9-45.9 21.8-.2.1-.5.2-.7.4s-.3.4-.4.7-.1.5-.1.8.1.5.2.8c8.8 17 18.8 33.3 30 48.8.2.3.6.6.9.7s.8.1 1.1 0c52.9-16.2 102.6-41.3 147.1-74.2.2-.2.4-.4.5-.6s.2-.5.2-.8c12.3-126.8-20.5-236.9-86.9-334.5zm-302 267.7c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.4 59.2-52.8 59.2m195.4 0c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.2 59.2-52.8 59.2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://starorg.tools" target="_blank" rel="noopener" title="starorg.tools" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.instant", "navigation.instant.progress", "navigation.footer", "navigation.sections", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.tabs.link", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>
