@@ -627,6 +627,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Privacy — you decide who sees what">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-to-share-your-fleet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to share your fleet
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-others-see" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What others see
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1069,6 +1097,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Privacy — you decide who sees what">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-to-share-your-fleet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to share your fleet
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-others-see" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What others see
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1120,7 +1176,8 @@ Bucket", it doesn't get folded into "Cutlass Black ×2"), and they become availa
 everywhere else:</p>
 <ul>
 <li><strong>Event signups</strong> — <code>/bring_ship</code> and the event's ship picker read straight from it</li>
-<li><strong>Org Fleet Dashboard</strong> — your hulls count toward what the org can field</li>
+<li><strong>Org Fleet Dashboard</strong> — your hulls count toward what the org can field, once you
+  share your fleet with that server</li>
 </ul>
 <h3 id="importing-instead-of-typing">Importing instead of typing<a class="headerlink" href="#importing-instead-of-typing" title="Permanent link">&para;</a></h3>
 <p>Already tracking your fleet elsewhere? <strong>Import FleetView</strong> on the Personal Hangar page
@@ -1131,40 +1188,67 @@ show their LTI or insurance term. See <a href="../rsi-plus/">RSI+ Browser Extens
 and what it sends.</p>
 <hr />
 <h2 id="privacy-you-decide-who-sees-what">Privacy — you decide who sees what<a class="headerlink" href="#privacy-you-decide-who-sees-what" title="Permanent link">&para;</a></h2>
-<p>The privacy panel on the Personal Hangar page is the member's side of this, and it's
-layered:</p>
+<p><strong>Your fleet is private.</strong> Nobody sees your ships in a server until you switch on
+<strong>Share my fleet with &lt;server&gt;</strong> for that server. That goes for everyone: other
+members, officers and admins, the bot's own staff, allied orgs and the public. Every
+server has its own switch, and all of them start off.</p>
+<h3 id="how-to-share-your-fleet">How to share your fleet<a class="headerlink" href="#how-to-share-your-fleet" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>On the web:</strong> open <strong>Personal Hangar → Fleet Sharing</strong> and switch on the servers you
+  want. The same switches show on the import result right after you import ships, and
+  on each server's <strong>Org Fleet Dashboard</strong> ("Share my fleet with this server").</li>
+<li><strong>In Discord:</strong> run <code>/fleet share on</code> in the server (or <code>/fleet share off</code> to stop).
+  The reply is only shown to you. If <strong>Hide my fleet everywhere</strong> is on, the switch is
+  saved but the reply tells you nobody sees your ships until you turn the master hide
+  off on the web; the hangar page's notice says the same and puts that switch next to
+  the server switches.</li>
+</ul>
+<h3 id="what-others-see">What others see<a class="headerlink" href="#what-others-see" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
-<th>Control</th>
-<th>Effect</th>
+<th>Your setting</th>
+<th>What the server's members see</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Hide my hangar everywhere</strong></td>
-<td>You disappear from every org's fleet views — officers and admins included. Beats everything below.</td>
+<td><strong>Not shared</strong> (the default)</td>
+<td>Nothing. You are not in the org fleet's lists, and your ships are not in its totals.</td>
 </tr>
 <tr>
-<td><strong>Per-org visibility</strong></td>
-<td>For each org you're in: <strong>Everyone in org</strong>, <strong>Officers &amp; admins only</strong> (the default), or <strong>Hidden</strong></td>
+<td><strong>Shared</strong></td>
+<td>Your ships in the org fleet, by model and by member, counted in its totals.</td>
 </tr>
 <tr>
-<td><strong>Per-ship hidden</strong></td>
-<td>Individual ships you'd rather not list at all</td>
+<td><strong>Hide my fleet everywhere</strong></td>
+<td>Nothing in any server, whatever the server switches say.</td>
+</tr>
+<tr>
+<td><strong>A ship marked hidden</strong></td>
+<td>That ship never shows, shared or not.</td>
 </tr>
 </tbody>
 </table>
-<p>You always see your own ships, whatever these say. And a hidden hangar isn't advertised as
-hidden — a private member is simply absent from the roster, not rendered as an empty row.</p>
+<p>You always see your own ships. Nobody can switch sharing on for you: it is your setting,
+and officers and admins cannot see past it.</p>
+<p><strong>Events.</strong> When you sign up for an event you pick from your own hangar, shared or not.
+A ship you bring to an event shows on that event to whoever can see the event, because
+you chose to bring it. Your other ships stay private.</p>
+<p><strong>Leaving a server</strong> turns your sharing there off. If you come back, it stays off until
+you switch it on again. (A brief sync hiccup where the bot thinks you left and sees you
+back within the hour is not leaving: your setting stays as it was.)</p>
+<p><strong>If your org's fleet page looks empty:</strong> every fleet starts private, so the
+org fleet shows only the members who have switched sharing on. Ask your members to share.</p>
 <p>Server admins have their own switch on top of this: an org can refuse to show its fleet to
-non-members at all.</p>
+non-members at all. A public or allied viewer sees a member's ships only when <strong>both</strong> the
+org shows its fleet publicly <strong>and</strong> the member shares with that server.</p>
 <hr />
 <h2 id="the-org-fleet-dashboard">The Org Fleet Dashboard<a class="headerlink" href="#the-org-fleet-dashboard" title="Permanent link">&para;</a></h2>
 <p><strong>Org Management → Org Fleet Dashboard</strong> answers the two questions leadership actually
 asks, from two angles:</p>
 <ul>
-<li><strong>By Model</strong> — "does the org have enough Reclaimers?" Every visible hangar aggregated
+<li><strong>By Model</strong> — "does the org have enough Reclaimers?" Every shared hangar aggregated
   into one row per ship, with a count and who owns them.</li>
 <li><strong>By Member</strong> — "what does <em>this person</em> bring to an op?" No aggregation; each ship keeps
   its own identity and custom name.</li>
@@ -1195,9 +1279,13 @@ own fleet:</p>
 <td><code>/fleet remove_mate &lt;member&gt;</code></td>
 <td>Remove one</td>
 </tr>
+<tr>
+<td><code>/fleet share on\|off</code></td>
+<td>Share your ships with this server, or stop</td>
+</tr>
 </tbody>
 </table>
-<p>All three answer privately — your fleet isn't channel content.</p>
+<p>All four answer privately — your fleet isn't channel content.</p>
 <p>On the web, the same list lives in <strong>Settings → Account &amp; RSI → Mates</strong>: add someone by
 their Discord user ID (turn on Developer Mode in Discord, right-click them, <em>Copy User
 ID</em>; they must have signed in to the portal once), and remove them with the button on
