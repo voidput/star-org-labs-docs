@@ -1479,11 +1479,11 @@ Intel Management</strong>.</p>
 </tr>
 <tr>
 <td><code>/kos add</code> · <code>/kos remove</code></td>
-<td>Put a pilot or org on the list, change their level, or take them off <em>(officers)</em></td>
+<td>Put a pilot or org on the list, change their level, or take them off <em>(officers and ranks with <strong>KOS List Management</strong>; anything on a dossier also needs <strong>Threat Intel Management</strong>)</em></td>
 </tr>
 <tr>
 <td><code>/kos list</code></td>
-<td>The threat list, worst first</td>
+<td>The threat list, worst first <em>(anyone with <strong>KOS List</strong>)</em></td>
 </tr>
 <tr>
 <td><code>/scoreboard</code></td>
@@ -1504,9 +1504,32 @@ Discord invite when its RSI page lists one, in a side panel without leaving the 
 in Lookup</strong> takes you to the full Lookup tab. Rename, link an op, close, reopen and delete
 sit in the session's <strong>⋯</strong> menu for officers. A closed session says who closed it and when,
 and stays as read-only history; older sessions load with <strong>Load more sessions</strong>.</p>
-<p><strong>Who can see it.</strong> Your threat list belongs to your org. Other orgs never see it. Sharing a
-verdict with an alliance (promote) is the one thing that sends it outside your org, and only
-to that alliance's ledger.</p>
+<p><strong>Who can see it.</strong> Your threat list belongs to your org. In the basic permission mode every
+member can read the KOS list and officers and admins change it, as before. In the advanced
+mode it has its own two permissions: <strong>KOS List</strong> to see the KOS list (and what allies share)
+and <strong>KOS List Management</strong> to add, edit, delete and share entries. Threat Intel on its own no
+longer shows the KOS list, and KOS List on its own does not open the rest of Threat Intel.
+An entry that belongs to a dossier is a Threat Intel verdict, so changing or removing it, or
+adding a pilot who already has a dossier, also needs Threat Intel Management. Servers already
+on the advanced mode keep what they had: ranks that had Threat Intel were given KOS List, and
+ranks that had Threat Intel Management were given KOS List Management (so they can now add,
+edit and delete entries too). Right after an update the KOS tabs can take up to five minutes
+to appear for ranks on the advanced mode. A rank with KOS List but not Alliances can open the
+Alliance Hub and sees only the KOS tabs.
+Other orgs see only what you choose to share with them:</p>
+<ul>
+<li><strong>Sharing your KOS list with allies.</strong> In the Alliance Hub, under <strong>Org KOS List →
+  Sharing with allies</strong>, your KOS list managers pick, for each alliance you are in,
+  <strong>Nothing shared</strong> (the default), <strong>Selected entries</strong> (then a <strong>Share with allies</strong>
+  switch appears on each entry, plus <strong>Share all</strong> / <strong>Unshare all</strong>) or <strong>Every entry</strong>
+  (including ones you add later). An allied org sees the target, its threat level, the
+  first 280 characters of the reason and your org's name — never your dossiers, alts,
+  evidence, notes or who filed it. Turning it off, unticking an entry, or either org
+  leaving the alliance hides it from them straight away. Their members need KOS List
+  access in their own org to see it, under <strong>Allied KOS</strong>.</li>
+<li><strong>Promote</strong> copies one verdict onto an alliance's shared ledger instead; that copy stays
+  until it is deleted there.</li>
+</ul>
 <p>On the Star Org Labs side:</p>
 <ul>
 <li>The platform's audit log records <em>that</em> someone changed a dossier or verdict, never who it
@@ -1560,10 +1583,14 @@ its own roles. Once you're in one you get:</p>
 <ul>
 <li><strong>Shared events</strong> — an op posted by one member org can be shared to the others, with a
   single roster instead of three</li>
-<li><strong>A shared threat / KOS ledger</strong> — intel about hostile orgs and players, pooled across
+<li><strong>A shared threat ledger</strong> — intel about hostile orgs and players, pooled across
   the alliance</li>
+<li><strong>Allied KOS</strong> — the parts of other member orgs' KOS lists they chose to share with you,
+  grouped by org. Your own org shares nothing until your KOS list managers choose to.</li>
 </ul>
-<p>Everyone in the org can read the ledgers; the controls that change them stay with staff.</p>
+<p>Everyone in the org can read the shared ledger; the KOS lists (your own and allied) need the
+KOS List permission (every member has it in the basic mode); changing your list and what you
+share needs KOS List Management (officers and admins in the basic mode).</p>
 <hr />
 <h2 id="public-website-cms">Public Website CMS<a class="headerlink" href="#public-website-cms" title="Permanent link">&para;</a></h2>
 <p>Every org gets a public page — a slug, hero image, logo, a features list, social links and
