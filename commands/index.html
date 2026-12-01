@@ -1828,12 +1828,24 @@ command does what the matching panel button does, and every answer is private to
 <td>Release a ticket back to the queue <em>(staff)</em>.</td>
 </tr>
 <tr>
-<td><code>/ticket panel send</code></td>
-<td>Post an <strong>Open a ticket</strong> button panel in a channel.</td>
+<td><code>/ticket panel send [channel] [panel]</code></td>
+<td>Post an <strong>Open a ticket</strong> button panel in a channel, or one of your named panels.</td>
 </tr>
 <tr>
-<td><code>/ticket panel update</code></td>
+<td><code>/ticket panel update [panel]</code></td>
 <td>Refresh a posted panel after you change categories.</td>
+</tr>
+<tr>
+<td><code>/ticket approve [rank]</code></td>
+<td>Approve the application in this thread and grant its role or rank <em>(officers; the category's manager role for a plain role; never your own)</em>.</td>
+</tr>
+<tr>
+<td><code>/ticket decline [reason]</code></td>
+<td>Decline the application; the reason and the next date they can apply go to the applicant <em>(staff)</em>.</td>
+</tr>
+<tr>
+<td><code>/ticket cooldown waive &lt;member&gt; &lt;category&gt;</code></td>
+<td>Let someone apply again before their waiting time ends <em>(officers)</em>.</td>
 </tr>
 </tbody>
 </table>
@@ -1887,6 +1899,14 @@ command does what the matching panel button does, and every answer is private to
 <td>Rename a category or change its roles and auto-close days.</td>
 </tr>
 <tr>
+<td><code>/ticket category add\|edit … kind:application</code></td>
+<td>Make a category an <strong>application</strong>: Approve / Decline buttons, an optional role and rank granted on approval, and an optional waiting time before someone can apply again (<code>reapply_cooldown_days</code>, <code>cooldown_starts_on</code>, <code>grant_rank</code>). <code>panel_label</code> sets the button text, e.g. "Apply to lead".</td>
+</tr>
+<tr>
+<td><code>/ticket panel create &lt;name&gt; &lt;categories&gt;</code> · <code>edit &lt;panel&gt;</code> · <code>delete &lt;panel&gt;</code></td>
+<td>Make extra <strong>named panels</strong> with their own title, text and set of categories.</td>
+</tr>
+<tr>
 <td><code>/ticket category remove &lt;name&gt;</code></td>
 <td>Delete a category once it has no tickets left.</td>
 </tr>
@@ -1901,6 +1921,18 @@ command does what the matching panel button does, and every answer is private to
 <tr>
 <td><code>/roles menu list</code></td>
 <td>List this server's role menus (officers can use this one too).</td>
+</tr>
+<tr>
+<td><code>/roles menu create &lt;name&gt; add_only:True</code></td>
+<td>A <strong>Join</strong>-style menu: clicking gives the role and never takes it away.</td>
+</tr>
+<tr>
+<td><code>/roles menu attach &lt;menu&gt; &lt;category&gt;</code> · <code>detach</code></td>
+<td>Put a ticket category's 🎫 button (e.g. <strong>Apply to lead</strong>) on a role menu, so one message can hold Join and Apply.</td>
+</tr>
+<tr>
+<td><code>/roles menu starter [name]</code></td>
+<td>Create a ready-made ping menu (21 roles in five rows) and any roles it needs, with no permissions. Post it when you're happy.</td>
 </tr>
 </tbody>
 </table>

@@ -651,6 +651,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#letting-the-top-vote-win" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Letting the top vote win
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1210,6 +1221,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#letting-the-top-vote-win" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Letting the top vote win
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1290,9 +1312,9 @@ and save again. When it's saved, <strong>Open in Event Templates</strong> takes 
 saved as templates.</p>
 <div class="admonition tip">
 <p class="admonition-title">Global templates</p>
+</div>
 <p>Templates marked 🌐 ship with Star Org Labs — common op shapes you can use straight
 away. Your own 🏠 templates stay private to your server.</p>
-</div>
 <h3 id="announcement-routing">Announcement routing<a class="headerlink" href="#announcement-routing" title="Permanent link">&para;</a></h3>
 <p>Each template can carry its own <strong>events channel</strong> and <strong>ping roles</strong>. Every way of creating
 an event honours them — web wizard, bot command, recurring schedule, roulette — falling back
@@ -1437,9 +1459,9 @@ line the next few weeks up.</p>
 </ul>
 <div class="admonition info">
 <p class="admonition-title">The queue comes first</p>
+</div>
 <p>While anything is queued, the schedule runs the queue instead of opening a vote or
 spinning the roulette. Roulette and polls pick again as soon as the queue is empty.</p>
-</div>
 <p>If two people change the queue at once — a drag, an add, a pin, even a vote — the second
 change is refused and the planner reloads the latest queue, so nobody silently overwrites
 anyone else. Just redo it.</p>
@@ -1479,6 +1501,10 @@ at random. Nobody knows if Friday is bounty hunting or salvage until it posts.</
 <td><code>/recurring one_off &lt;name&gt; &lt;templates&gt; &lt;date&gt; &lt;time&gt;</code></td>
 <td>A one-night roulette with no schedule behind it</td>
 </tr>
+<tr>
+<td><code>/recurring one_off … mode:Top vote wins</code></td>
+<td>A one-night poll where the most votes wins</td>
+</tr>
 </tbody>
 </table>
 <h3 id="letting-members-vote">Letting members vote<a class="headerlink" href="#letting-members-vote" title="Permanent link">&para;</a></h3>
@@ -1487,12 +1513,24 @@ the Events page or straight from a Discord select menu. Votes <strong>weight</st
 deciding it: a template with three votes is likelier, not guaranteed. An officer confirms
 (or overrides) the drawn mission before the event is created, and an auto-confirm fallback
 handles the nights nobody gets to it.</p>
+<h3 id="letting-the-top-vote-win">Letting the top vote win<a class="headerlink" href="#letting-the-top-vote-win" title="Permanent link">&para;</a></h3>
+<p>Want a plain poll instead — members pick, the most votes wins? Open a <strong>one-off</strong> vote and
+choose <strong>Top Vote Wins</strong>:</p>
+<ul>
+<li><strong>On the web:</strong> Events → create → <strong>Let Them Vote</strong> → pick the missions → under <strong>How the
+  winner is picked</strong>, choose <strong>Top Vote Wins</strong>.</li>
+<li><strong>In Discord:</strong> <code>/recurring one_off</code>, with <code>mode</code> set to <strong>Top vote wins</strong>.</li>
+</ul>
+<p>The mission with the most votes wins. If two missions tie (or nobody votes), one of the tied
+missions is picked at random. An officer still confirms the winner before the event is
+created, and can still override it. Polls on a recurring schedule always use the weighted
+draw.</p>
 <div class="admonition info">
 <p class="admonition-title">Keep voting chatter out of your announcements</p>
+</div>
 <p>Roulette polls can post to their own channel, separate from where events announce. If a
 poll gets buried under newer messages, it can be reposted at the bottom of its channel
 automatically — off by default, since not every org wants the bump.</p>
-</div>
 <hr />
 <p><strong>Next:</strong> <a href="../events/">Events &amp; Ops</a> · <a href="../loot/">Loot Hub</a></p>
 
