@@ -1352,8 +1352,9 @@ you'll be told and the queue refreshes to show the current status.</p>
 <hr />
 <h2 id="tickets-support">Tickets &amp; Support<a class="headerlink" href="#tickets-support" title="Permanent link">&para;</a></h2>
 <p>Support that works from both sides of the wall.</p>
-<p><strong>Members</strong> open a ticket with <code>/ticket create [category]</code>. It becomes a Discord thread —
-private or public depending on the category — and replies sync both ways. <code>/ticket close</code>
+<p><strong>Members</strong> open a ticket with <code>/ticket create [category]</code>. It becomes a private Discord
+thread, or — if you set the category up that way — its own private channel, and replies sync
+both ways. <code>/ticket close</code>
 closes it when it's sorted. Only the ticket's author, the category's manager role, or an
 officer can close one, and anyone who could close it can <code>/ticket reopen</code> it.</p>
 <p>Staff can <code>/ticket claim</code> a ticket (or assign it to someone else) and <code>/ticket unclaim</code> it.
@@ -1404,6 +1405,31 @@ the full list. Everything is off until you turn it on.</p>
 panels</strong> (<code>/ticket panel create</code>) with their own title, text and categories — for example a
 single <strong>Apply to lead</strong> button. Or put a ticket button on a role menu
 (<code>/roles menu attach</code>) next to an add-only <strong>Join</strong> button, so one welcome message does both.</p>
+<p><strong>Ticket channels, a staff channel and a welcome.</strong> In Server Settings → Tickets you can make a
+category open each ticket as a <strong>private channel</strong> in a Discord category you pick, instead of a
+thread. Whoever can see that Discord category can see the ticket, plus the member who opened
+it — so the Discord category must be hidden from @everyone, or the bot won't let you save it.
+When the ticket closes, the channel is locked (the member loses access straight away) and kept —
+or, if you choose, deleted. Deleting removes the conversation for good: the bot doesn't read
+message text, so the web transcript won't have what was typed there. A kept channel moves into
+an <strong>archive category</strong>: when the ticket closes, a number of days later (1–90), or only when
+staff press <strong>Archive</strong> on the closed ticket (in Discord, or on the web ticket). You can list up
+to five archive categories in order; Discord fits 50 channels in one, so when the first is full
+the next is used, and the editor shows how full each is. If they are all full the channels stay
+where they are, staff are told once, and the bot tries again later — add another archive
+category to clear it. <strong>Archive all closed</strong> on the category files away up to 25 closed tickets
+at a time. Reopening an archived ticket gives the member access back and moves it back to where
+it opened, if there is room. Optionally a <strong>staff channel</strong>
+opens next to each ticket, <code>ticket-12-name-staff</code>, where staff can talk about it — the member
+can never see it. Any category (thread or channel) can also post an <strong>opening message</strong>: a
+welcome that mentions the member and your staff role, their answers, your rules as embeds, and
+an optional <strong>I agree / I don't agree</strong> step — "I agree" tells staff it's ready, "I don't
+agree" closes the ticket (or just tells staff, if you prefer). Only the member can press those
+buttons, and the message never pings anyone else.</p>
+<p><strong>Panels.</strong> A named panel can have an <strong>intro line</strong> above it (links welcome, it never pings)
+and can make its channel <strong>read-only</strong>, so the panel is the only thing in it. Only @everyone's
+permission to post changes, and it's put back when you turn that off or delete the panel (two
+read-only panels can share a channel; it opens again when the last one goes).</p>
 <div class="admonition info">
 <p class="admonition-title">A member-facing ticket page is rolling out</p>
 <p><strong>My Tickets</strong> lets members open and follow their own cases from the web instead of
