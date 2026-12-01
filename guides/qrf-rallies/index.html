@@ -738,6 +738,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Setting it up (admins)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-call-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The call panel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -1157,6 +1174,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Setting it up (admins)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-call-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The call panel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -1542,6 +1576,36 @@ button.</p>
 </tr>
 </tbody>
 </table>
+<h3 id="the-call-panel">The call panel<a class="headerlink" href="#the-call-panel" title="Permanent link">&para;</a></h3>
+<p>A <strong>call panel</strong> is one pinned message with a big <strong>Call QRF</strong> button, in a channel you pick,
+for members who would rather press a button than type a command. Set it up below the QRF
+settings (<strong>Call panel</strong>: pick the channel, then <strong>Post panel</strong>) or with <code>/qrf panel post
+channel:#qrf topic:on</code>. Only server admins can, and only while QRF is on.</p>
+<ul>
+<li><strong>No rally:</strong> "QRF — need help?", which roles a call pings, and <strong>Call QRF</strong>. Pressing it is
+  exactly <code>/qrf call</code>: the same form, the same rules (who may call, the cooldown, the daily
+  limit), the same answer when you may not.</li>
+<li><strong>A rally is on:</strong> where it is, when it started and how many are on the way, with <strong>On my
+  way</strong>, a link to the voice channel and a link to the rally's details. A new rally can be
+  called once this one stands down.</li>
+<li><strong>A private rally is on:</strong> only "A rally is in progress" — nothing about it, so the panel
+  never tells anyone more than they could already see.</li>
+<li><strong>QRF switched off:</strong> the panel stays, its button disabled with a note.</li>
+</ul>
+<p><strong>The channel topic.</strong> With <strong>Show the rally state in the channel topic</strong> on (the default), the
+bot sets the panel channel's topic to "🟢 No QRF active — press Call QRF in the pinned panel"
+or "🔴 QRF active since 20:15 UTC — see the pinned panel" ("🔴 QRF active" for a private
+rally). Discord lets a bot change a channel's topic only twice in ten minutes, so during a busy
+few minutes the topic catches up within ten minutes, showing the latest state; a rally that
+starts and ends quickly may never show in it. The bot keeps the channel's own topic and puts it
+back when you turn the topic off, move the panel or remove it — within ten minutes if Discord's
+limit says wait, even after the panel is gone.</p>
+<p>The bot needs <strong>View Channel, Send Messages, Embed Links, Read Message History</strong> and <strong>Pin
+Messages</strong> in that channel, and <strong>Manage Channels</strong> for the topic; the settings card and the
+command name anything missing. If someone deletes the panel message, the bot posts it again
+within ten minutes. If the channel is deleted or the bot loses access, the settings card says
+so; post the panel again once it is fixed. <strong>Remove panel</strong> (or <code>/qrf panel remove</code>) deletes
+the message and restores the topic.</p>
 <p>Who may call is the <strong>QRF Rallies</strong> permission (officers in Basic access, any rank you grant it
 to in Advanced access, under <strong>Server Settings → Access &amp; Roles → Rank permissions</strong>) plus
 anyone holding a <strong>Who can call a QRF</strong> role. Role changes in Discord can take up to five

@@ -1326,6 +1326,14 @@ members whose Fleet Availability says they are free this hour.</p>
 <td><code>/qrf close</code></td>
 <td>Stand the rally down. The member who called it, or anyone with QRF rights.</td>
 </tr>
+<tr>
+<td><code>/qrf panel post &lt;channel&gt; [topic]</code></td>
+<td>Server admins: post the pinned <strong>Call QRF</strong> panel in a text channel, or move it there. With <code>topic</code> on (the default) the channel topic says whether a rally is on. The bot needs View Channel, Send Messages, Embed Links, Read Message History and Pin Messages there, plus Manage Channels for the topic.</td>
+</tr>
+<tr>
+<td><code>/qrf panel remove</code></td>
+<td>Server admins: delete the panel and give the channel its own topic back.</td>
+</tr>
 </tbody>
 </table>
 <p>On the rally posts and in the DM, <strong>On my way</strong>, <strong>Running late</strong> and <strong>Can't</strong> answer the
