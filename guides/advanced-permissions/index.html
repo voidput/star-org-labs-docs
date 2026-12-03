@@ -881,6 +881,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#ranks-that-build-on-each-other-inheritance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ranks that build on each other (inheritance)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1254,6 +1265,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#ranks-that-build-on-each-other-inheritance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ranks that build on each other (inheritance)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1532,6 +1554,51 @@ names the module, with two buttons:</p>
 </ul>
 <p>The notice only appears for modules your server can actually use (switched on, and part of
 a game you play). Ship Nets is the first.</p>
+<h3 id="ranks-that-build-on-each-other-inheritance">Ranks that build on each other (inheritance)<a class="headerlink" href="#ranks-that-build-on-each-other-inheritance" title="Permanent link">&para;</a></h3>
+<p>Often each rank should have everything the rank below it has, plus a bit more:</p>
+<div class="highlight"><pre><span></span><code>Recruit      Events
+Member       inherits Recruit   + Loot Hub       → Events, Loot Hub
+Officer      inherits Member    + Org Treasury   → Events, Loot Hub, Org Treasury
+</code></pre></div>
+<p>With <strong>inheritance</strong> you tick Events once, on Recruit, and Member and Officer get it too.
+Inheritance is in early access: if you don't see an <strong>Inherits from</strong> column, it isn't on
+for your server yet.</p>
+<ul>
+<li><strong>Setting it.</strong> In the matrix, the <strong>Inherits from</strong> column has a picker on every rank.
+  Pick the rank it should build on, or <strong>None</strong>. The picker never offers a choice that
+  would go round in a circle (a rank can't inherit from a rank that already inherits from
+  it). A rank inherits from one rank at most, but several ranks can inherit from the same
+  one. <strong>Unranked members</strong> can't inherit or be inherited from.</li>
+<li><strong>What you see.</strong> A summary above the grid shows each chain, such as
+  <em>Recruit → Member → Officer</em>. A box a rank gets through its chain is ticked and greyed
+  out; hover it to see where it comes from ("From Recruit"); screen readers read the same
+  text out with the box. A box the rank also ticks itself stays changeable.</li>
+<li><strong>Chain the ladder</strong> fills in the picker for every rank so each one inherits from the
+  next rank below it, in today's order; the lowest rank inherits from nothing. <strong>Clear
+  inheritance</strong> sets every rank back to <strong>None</strong>. Neither saves anything: check the grid,
+  then save as usual. Chain the ladder is a one-time fill. If you reorder ranks on the Org
+  Chart later, who inherits from whom does not change. A rank can have at most 16 ranks
+  above it, so on a server with more than 17 ranks Chain the ladder makes several chains
+  (a new one starts every 17 ranks, counted from the bottom) and says so.</li>
+<li><strong>If a save is refused</strong> because links would go round in a circle or a chain would be
+  too long (for example, another admin saved links at the same time), the message says
+  why and names the ranks, and their pickers are marked. Change one of them and save again.</li>
+<li><strong>Inheritance only adds.</strong> A rank can't drop something it inherits. To take it away,
+  untick it on the rank it comes from, or change the picker.</li>
+<li><strong>Game limits are not inherited.</strong> Each rank keeps its own Games setting, and it still
+  applies to what it inherits: a rank set to <em>No games</em> gets no game-specific parts even
+  if the rank it builds on has them.</li>
+<li><strong>Saving.</strong> The review lists each rank whose picker changed ("Inherits from: None →
+  Member") and what it gains or loses through its chain, and, under every changed rank,
+  the ranks that inherit from it and whose access changes too, with how many members hold
+  each.</li>
+<li><strong>Deleting a rank</strong> that others inherit from: they inherit from its own parent instead
+  (or from nothing), keep the rest of the chain and lose only what the deleted rank ticked
+  itself. The delete confirmation names them.</li>
+<li><strong>Basic mode</strong> ignores inheritance, just as it ignores the rest of the matrix.</li>
+<li><strong>The Org Chart</strong> shows "Inherits from Recruit" under each rank that inherits; for
+  admins it links to that rank's row here.</li>
+</ul>
 <hr />
 <h2 id="recipes">Recipes<a class="headerlink" href="#recipes" title="Permanent link">&para;</a></h2>
 <h3 id="a-probation-rank">A probation rank<a class="headerlink" href="#a-probation-rank" title="Permanent link">&para;</a></h3>
