@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#ship-nets-star-comms-beta-coming-soon" class="md-skip">
+        <a href="#ship-nets-star-comms-beta" class="md-skip">
           Skip to content
         </a>
       
@@ -714,6 +714,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#using-it-in-discord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using it in Discord
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-limits" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1044,6 +1055,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#using-it-in-discord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using it in Discord
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-limits" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1082,15 +1104,17 @@
 
 
 
-<h1 id="ship-nets-star-comms-beta-coming-soon">Ship nets (Star Comms beta, coming soon)<a class="headerlink" href="#ship-nets-star-comms-beta-coming-soon" title="Permanent link">&para;</a></h1>
+<h1 id="ship-nets-star-comms-beta">Ship nets (Star Comms beta)<a class="headerlink" href="#ship-nets-star-comms-beta" title="Permanent link">&para;</a></h1>
 <p>Flying with a crew? A <strong>ship net</strong> is a Star Comms net just for your ship. Everyone stays in the
 same Discord voice channel for the op, and your crew talks ship-internal on Star Comms on top of
-it. The net closes when you close it, or at its time limit.</p>
+it. The net closes when you close it, when nobody has been on it for a while, or at its time
+limit.</p>
 <div class="admonition note">
-<p class="admonition-title">Not switched on yet</p>
-<p>Ship nets are being built in stages. The first stage (the rules, the limits and the clean-up
-behind the scenes) is done, but there is no button or command to use yet, and the feature is
-off for every server. This page describes how it will work and how it is kept safe.</p>
+<p class="admonition-title">Beta, off by default</p>
+<p>Ship nets are a beta and are switched off for every server until the platform turns them on
+for it. The Discord panel, buttons and <code>/shipnet</code> are built; the web list, the Lock and Crew
+buttons, the Stream Deck key and the QRF rally button are still to come, and the settings
+have no page on the website yet.</p>
 </div>
 <h2 id="what-you-will-need">What you will need<a class="headerlink" href="#what-you-will-need" title="Permanent link">&para;</a></h2>
 <ul>
@@ -1098,6 +1122,23 @@ off for every server. This page describes how it will work and how it is kept sa
   (Server Settings → Integrations → Star Comms).</li>
 <li>The server's admins to <strong>switch ship nets on</strong> and list which roles may start nets.</li>
 <li>To have opened Star Comms at least once, so the shard knows you.</li>
+</ul>
+<h2 id="using-it-in-discord">Using it in Discord<a class="headerlink" href="#using-it-in-discord" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>The panel.</strong> An officer posts it with <code>/shipnet panel post</code> (in the current channel, or
+  pick one). Press <strong>🚀 Spawn ship net</strong>, pick your ship (or type one) and an optional label, and
+  you are put on a new Star Comms net named like "Carrack · Nyle — Salvage". A card for the net
+  appears under the panel.</li>
+<li><strong>Your crew</strong> presses <strong>Join</strong> on the card, or <strong>Join a net</strong> on the panel, or uses
+  <code>/shipnet join</code>. Everyone stays in the Discord voice channel they are in.</li>
+<li><strong>Leave</strong> takes you off that net only. If you own it, the reply lets you hand it to someone on
+  it, or close it.</li>
+<li><strong>Close</strong> on the card (or <code>/shipnet close</code>) takes the net down. The owner and Comms staff can
+  close a net.</li>
+<li>Without the panel: <code>/shipnet spawn [ship] [label]</code>, <code>/shipnet join</code>, <code>/shipnet leave</code>,
+  <code>/shipnet close</code>. Every reply is visible only to you. A net started with <code>/shipnet spawn</code>
+  gets its card under the panel (the panel in that channel, or the server's first one); with no
+  panel on the server there is no card, and your crew uses <code>/shipnet join</code>.</li>
 </ul>
 <h2 id="the-limits">The limits<a class="headerlink" href="#the-limits" title="Permanent link">&para;</a></h2>
 <ul>
@@ -1109,7 +1150,10 @@ off for every server. This page describes how it will work and how it is kept sa
   gives everyone a pool.</li>
 <li><strong>A server maximum</strong> (5 by default), and some room is always kept free on the shard for your
   org's own op nets, so ship nets can never crowd them out.</li>
-<li><strong>A time limit</strong> (4 hours by default). A net also closes if it is removed on Star Comms.</li>
+<li><strong>A time limit</strong> (4 hours by default). A net also closes after <strong>15 minutes with nobody on it</strong>
+  (the first 10 minutes after it is made don't count), and if it is removed on Star Comms. The
+  quiet-time rule only runs while StarOrg can see who is on Star Comms; if it can't, the net stays
+  up until you close it or its time runs out.</li>
 </ul>
 <p>When a limit stops you, the reply says which one, and lists the nets you can join instead.</p>
 <h2 id="how-ship-nets-are-secured">How ship nets are secured<a class="headerlink" href="#how-ship-nets-are-secured" title="Permanent link">&para;</a></h2>
