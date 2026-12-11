@@ -1263,43 +1263,27 @@ to <code>➕ Create Squad</code> and <code>➕ Create Wing</code> alike, instead
 slowly drift apart.</p>
 <p>Editing a hub also lets officers choose <strong>which control-panel buttons</strong> its channels show
 and which roles may press them (with an optional cap on the user limit owners can set), a
-<strong>fallback category</strong> for when the hub's category is full, the thread and transcript
-options below, and a <strong>permission check</strong> that lists anything the bot is missing, with a
+<strong>fallback category</strong> for when the hub's category is full, the thread option
+below, and a <strong>permission check</strong> that lists anything the bot is missing, with a
 "Re-check now" button. Server admins can also pick a <strong>voice role</strong> that members hold
 while they're in one of the hub's channels.</p>
 <p>The same page lists every <strong>live channel</strong> — who owns it, how many are in it, and whether
 it's locked, hidden or has a waiting room, plus its live invite link, when that expires and
-who made it. Server admins can <strong>force delete</strong> a channel in an emergency; that skips the
-transcript. Saved transcripts are listed there too.</p>
+who made it. Server admins can <strong>force delete</strong> a channel in an emergency; its thread is
+still archived.</p>
 <p><strong>Getting the beta.</strong> The control panel is switched on per server by the Star Org Labs
 team while it's in beta. Until then, <code>/voice</code> answers "Not enabled on this server." and
 owners edit their channel in Discord's own settings.</p>
 <p>Time spent in a hub channel does <strong>not</strong> count as event attendance. That's deliberate:
 hanging around in a party channel isn't the same as showing up for the op.</p>
 </div>
-<div class="admonition warning">
-<p class="admonition-title">Threads and transcripts (beta, opt-in per hub)</p>
-<p><strong>Transcripts are in beta and off unless the Star Org Labs team turns them on for your
-server.</strong> Until then the transcript settings, the Transcripts list and "Past channels" are
-hidden, threads are archived without being saved, and nothing says the thread is being
-kept. Settings an officer saved earlier are kept and take effect once transcripts are on.
-If transcripts are turned off again, transcripts already saved stay hidden and are still
-deleted on their normal schedule.</p>
+<div class="admonition note">
+<p class="admonition-title">Linked text threads (opt-in per hub)</p>
 <p>A hub can be set to open a <strong>text thread</strong> for each channel it spawns, in a text channel the
-officers pick. Everyone who joins the voice channel is added to the thread, and it is archived
-when the channel closes.</p>
-<p>If the hub also keeps <strong>transcripts</strong>, the thread's messages are saved when the channel
-closes and deleted automatically after the number of days the hub sets (1 to 90). The
-thread's first message and the channel's control panel both say so, and for how long. Only
-the thread is saved — <strong>voice is never recorded</strong>, and the channel's own built-in chat is not
-saved either.</p>
-<p>Both are <strong>off</strong> until an officer turns them on for a hub. Who can read a transcript:
-<strong>only officers with Voice Hub Management</strong>, by default. An officer can turn on <strong>Let people
-who were in the channel read its transcript</strong> on the hub; then the channel's owner and anyone
-who was in the channel can read it too, <strong>only while they are still a member of the server</strong>.
-Leaving, being kicked or being banned removes you from every transcript's reader list for that
-server. Hubs set up before 2026-11-08 were reset to officers only — turn the toggle back on to
-let participants read. Deleting your account removes your messages from every transcript.</p>
+officers pick. Everyone who joins the voice channel is added to the thread, and when the
+channel closes the thread is <strong>archived and locked in Discord</strong> — that archived thread is the
+record. Nothing from the thread is saved on the website, and <strong>voice is never recorded</strong>.
+Threads are <strong>off</strong> until an officer turns them on for a hub.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Waiting room (beta, on servers using the new control panel)</p>
