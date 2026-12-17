@@ -637,6 +637,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Games and event shapes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#raid-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Raid Command
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -685,6 +702,34 @@
     
   
     Templates & Recurring Ops
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../two-groups-one-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Two Groups in One Server
   
 
     
@@ -1285,6 +1330,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Games and event shapes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#raid-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Raid Command
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1343,8 +1405,22 @@ title, organizer), when and where, the roster, announcements (reminders, ping ro
 announce channel, sharing) and a review with the Discord embed preview. A server with Star
 Comms linked gets a sixth, <strong>voice comms</strong>, after the roster. Pings start as the game's own
 ping roles (or the server default) and follow a game change until you edit them. Advanced
-only adds depth to the roster step (nested assets); nothing about who gets told, or where, is
-hidden behind it. The wizard remembers whether you last picked Basic or Advanced.</p>
+only adds depth to a fleet roster (nested assets); nothing about who gets told, or where, is
+hidden behind it. A raid or an RSVP has no nested assets, so the Basic/Advanced switch is not
+shown for them. The wizard remembers whether you last picked Basic or Advanced.</p>
+<p><strong>Voice.</strong> Every event can pick its own <strong>Meet Up channel</strong>; leave it empty to use the
+server's (the empty picker names it). A server without Star Comms picks it on the roster step,
+under <strong>Voice</strong>; a server with Star Comms picks it on the voice comms step. A template's Meet
+Up channel fills the picker when you choose that template, and the edit form shows the
+channel the event already has, so saving an edit never clears it. A raid also gets a <strong>Raid
+voice channel</strong>: a fixed channel, or <strong>Temp VC at launch</strong>, which makes a channel named after
+the raid and its start time when the raid launches and deletes it when the raid ends. With
+neither, the raid gathers in the Meet Up channel. A template from your server fills the raid
+channel too; a global template, or one shared from another server, keeps only its <strong>Temp VC at
+launch</strong> choice, because its fixed channel belongs to another server. A raid set to <strong>Star
+Comms</strong> only uses no Discord voice, so it has no raid channel to pick and gathers on the Meet Up
+net; a raid template set to Star Comms only has no raid channel picker either. The review step and the embed preview show
+the channels the event will really use.</p>
 <p>The labelled steps along the top show where you are; you can jump back to any step, and forward
 once every step before it is filled in. The review lists your answers step by step, each with an
 <strong>Edit</strong> that takes you to that step and a <strong>Back to review</strong> button that brings you straight
@@ -1411,6 +1487,11 @@ order: the <strong>recurring schedule's</strong> override, then the <strong>temp
 roles, then your <strong>server default</strong> from Server Settings. So your mining runs can ping
 <code>@Miners</code> in <code>#industry</code> while your combat ops ping <code>@Combat</code> in <code>#ops</code>, with no per-event
 fiddling.</p>
+<p>The After-Action Report and the op's temporary voice channels follow the same idea: an
+event can name its own <strong>AAR channel</strong> and <strong>voice channel category</strong> (wizard:
+Announcements step; edit form: Signups &amp; Comms), usually filled from its template. Empty
+means the game's AAR channel, else the server's, and the server's voice category. See
+<a href="../two-groups-one-server/">Two groups in one server</a>.</p>
 <h3 id="add-it-to-your-calendar">Add it to your calendar<a class="headerlink" href="#add-it-to-your-calendar" title="Permanent link">&para;</a></h3>
 <p>Every event card on the site has an <strong>Add to calendar</strong> button: pick <strong>Google Calendar</strong>,
 <strong>Outlook</strong>, or <strong>Download .ics</strong> (Apple Calendar and most other apps open that file). You
@@ -1472,7 +1553,8 @@ they can make.</p>
 <p>When it's time, the op runs itself as much as possible.</p>
 <ul>
 <li><strong>Voice channels</strong> — the event can create temporary channels for its groups. <code>/create_vcs &lt;id&gt;</code>
-  makes any that are missing, and they're cleaned up when the op ends.</li>
+  makes any that are missing, and they're cleaned up when the op ends. They are made in the
+  event's own voice channel category when it has one, else the server's.</li>
 <li><strong>Gather the crew</strong> — <code>/move_event_crew &lt;id&gt;</code> pulls every confirmed attendee into <em>your</em>
   current voice channel.</li>
 <li><strong>Chase the stragglers</strong> — <code>/start_op &lt;id&gt;</code> pings and DMs signed-up members who aren't in
@@ -1624,7 +1706,8 @@ the report.</p>
 <p><strong>The after-action report.</strong> When the op ends, every lead on the roster gets a DM with an
 <strong>Add After-Action Notes</strong> button. Press it, fill in the short pop-up in Discord, and the
 report posts to your AAR channel with the attendance attached, and is kept for your org's
-stats.</p>
+stats. The AAR channel is the event's own when it has one, else the game's, else the
+server's.</p>
 <p><strong>Anonymous feedback.</strong> If your server has event feedback enabled, the finished event shows
 a <strong>Give Feedback</strong> button. Participants (anyone signed up who did not decline, plus anyone
 recorded as attending) leave a 1–5 rating and an optional comment, stored
@@ -1648,9 +1731,31 @@ and switched on per server.</p>
   <strong>curated</strong> (signups wait in a pending column until a leader confirms or benches them). A
   roster can require a Mythic+ score, and World of Warcraft signups show each character's
   Raider.IO score.</li>
-<li><strong>RSVP</strong> — no teams, just <strong>going</strong>, <strong>maybe</strong> and <strong>can't</strong>. Only people who are going count
-  against a limit.</li>
 </ul>
+<h3 id="raid-command">Raid Command<a class="headerlink" href="#raid-command" title="Permanent link">&para;</a></h3>
+<p>The raid's leaders run it from <strong>Raid Command</strong> (the event card's command button), while the
+raid is scheduled or live:</p>
+<ul>
+<li><strong>Add member</strong> — search the server's members, pick a role (and a class and spec if you
+  like) and add them, even when nobody has signed up yet. On a curated raid they wait in
+  Pending. A full role or someone already booked elsewhere at that time is explained right
+  there.</li>
+<li><strong>Confirm as</strong> — confirm a pending member into the role they asked for, or one they offered.
+  Someone with no role yet (see below) can be confirmed as any of the raid's roles. Only
+  officers and admins confirm and bench; an organizer who is not one can still add members and
+  run the voice tools, and Raid Command says so.</li>
+<li><strong>Tactical Ops</strong> — once the raid is live: <strong>Create VCs</strong> makes the raid's temporary channel
+  if it does not have one, <strong>Move to raid channel</strong> moves everyone signed up into it,
+  <strong>Regather</strong> moves them back to Meet Up, and <strong>Sync Voice</strong> adds anyone in the raid's voice
+  channels who has not signed up.</li>
+</ul>
+<p>People added by <strong>Sync Voice</strong>, or who click <strong>Interested</strong> on the Discord event, land in
+<strong>Pending</strong> with no role. They take no seat until a leader confirms them as a role. If they
+then sign up for a role themselves, an open raid gives them the seat straight away (if the
+role has room), like any other signup; a curated raid keeps them in Pending for a leader.
+Once confirmed, they show as confirmed, not tentative.
+- <strong>RSVP</strong> — no teams, just <strong>going</strong>, <strong>maybe</strong> and <strong>can't</strong>. Only people who are going count
+  against a limit.</p>
 <p>The Loot Hub, Industrial, Fleet and Threat Intel tools are Star Citizen only.</p>
 <hr />
 <h2 id="cancelling-and-un-cancelling">Cancelling — and un-cancelling<a class="headerlink" href="#cancelling-and-un-cancelling" title="Permanent link">&para;</a></h2>
