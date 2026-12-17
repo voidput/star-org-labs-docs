@@ -1210,10 +1210,16 @@ that group's role can view them:</p>
   them).</li>
 </ul>
 <p>Pinging a role does not hide the post from anyone else who can read the channel.</p>
-<p><strong>The web calendar is not split by Discord role.</strong> Everyone in your server who can open the
-StarOrg.tools Events page sees every event the server runs, for both groups. If a group's
-events must stay out of sight of the other group, keep that in mind: the Discord channels are
-private, the web calendar is not.</p>
+<p><strong>The web calendar is shared unless you limit it.</strong> By default everyone in your server who can
+open the Events page sees every event, for both groups. To keep one group's events out of the
+other's sight, do either of these:</p>
+<ul>
+<li>in the group's template, pick its role under <strong>Who can see it</strong>; every event from that
+  template is then shown only to that role;</li>
+<li>or switch on <strong>Who can see events</strong> in Server Settings → Events &amp; Ops, so the site hides any
+  event whose Discord channel a member cannot view.</li>
+</ul>
+<p>Server admins, the organizer and people already signed up always see the event.</p>
 <h2 id="copying-a-template">Copying a template<a class="headerlink" href="#copying-a-template" title="Permanent link">&para;</a></h2>
 <p>Copying a template inside your server keeps all of these settings. Copying it into another
 server drops the channels, roles and category, because they belong to your server. The copy
